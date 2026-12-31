@@ -69,7 +69,7 @@ export default function Header() {
             <button
               key={item.label}
               onClick={() => scrollToPage(item.page)}
-              className={`relative min-w-[130px] px-17 py-[18px] text-[18px] font-semibold rounded-full transition-all duration-300 whitespace-nowrap ${
+              className={`relative min-w-[96px] px-2 xl:min-w-[130px] xl:px-4 py-2.5 text-[18px] font-semibold rounded-full transition-all duration-300 whitespace-nowrap ${
                 activePage === item.page
                   ? "text-white"
                   : "text-gray-500 hover:text-gray-200"

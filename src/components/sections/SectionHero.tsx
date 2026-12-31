@@ -16,17 +16,17 @@ export default function SectionHero() {
       }} />
 
       <div className="relative z-10 text-center px-6 md:px-10 max-w-[1000px] mx-auto">
-        <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1 }} className="mb-10 md:mb-14 flex justify-center">
+        <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1 }} className="mb-6 flex justify-center">
           <Image src="/logo-icon.png" alt="Zillion Games" width={180} height={220} className="h-28 md:h-40 lg:h-48 w-auto drop-shadow-[0_0_60px_rgba(192,132,252,0.4)]" priority />
         </motion.div>
 
-        <motion.h1 initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.3 }} className="text-[40px] md:text-[68px] lg:text-[84px] font-black tracking-tight leading-[1.05] mb-6 md:mb-10">
+        <motion.h1 initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.3 }} className="text-[40px] md:text-[68px] lg:text-[84px] font-black tracking-tight leading-[1.05] mb-6">
           <span className="text-white">수 없이 많은</span>
           <br />
           <span className="gradient-text">유저분들에게!</span>
         </motion.h1>
 
-        <motion.p initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.5 }} className="text-[15px] md:text-[19px] text-gray-400 max-w-[520px] mx-auto mb-10 md:mb-12 leading-[1.8]">
+        <motion.p initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.5 }} className="text-[15px] md:text-[19px] text-gray-400 max-w-[520px] mx-auto leading-[1.8]">
           &apos;Zillion&apos;, 셀 수 없이 큰 수.
           <br />
           그 이름처럼, 세상의 수많은 플레이어에게

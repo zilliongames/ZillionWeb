@@ -28,7 +28,7 @@ export default function SectionStats() {
         backgroundSize: "80px 80px",
       }} />
 
-      <div ref={ref} className="relative w-full max-w-[1100px] mx-auto px-6 md:px-10 flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+      <div ref={ref} className="relative w-full max-w-[1100px] mx-auto px-6 md:px-10 flex flex-col lg:flex-row items-center gap-8 lg:gap-20">
         {/* 왼쪽: 성과 숫자 */}
         <motion.div
           initial={{ opacity: 0, x: -50 }}
@@ -36,7 +36,7 @@ export default function SectionStats() {
           transition={{ duration: 0.8 }}
           className="w-full lg:w-1/2"
         >
-          <div className="space-y-8">
+          <div className="grid grid-cols-3 gap-2 lg:block lg:space-y-8">
             {stats.map((stat, i) => (
               <motion.div
                 key={stat.label}
@@ -45,7 +45,7 @@ export default function SectionStats() {
                 transition={{ duration: 0.6, delay: i * 0.15 }}
                 className="text-center lg:text-left"
               >
-                <div className="text-[56px] md:text-[72px] lg:text-[80px] font-black gradient-text leading-none mb-1 whitespace-nowrap">
+                <div className="text-[36px] md:text-[72px] lg:text-[80px] font-black gradient-text leading-none mb-1 whitespace-nowrap">
                   {stat.number}
                 </div>
                 <div className="text-[14px] md:text-[16px] text-gray-500 font-medium tracking-wide uppercase">{stat.label}</div>
@@ -61,7 +61,7 @@ export default function SectionStats() {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="w-full lg:w-1/2"
         >
-          <h3 className="text-[24px] md:text-[28px] font-black text-white mb-8 text-center lg:text-left">우리의 여정</h3>
+          <h3 className="text-[24px] md:text-[28px] font-black text-white mb-4 lg:mb-8 text-center lg:text-left">우리의 여정</h3>
           <div className="flex flex-col">
             {timeline.map((item, i) => (
               <motion.div
@@ -69,11 +69,11 @@ export default function SectionStats() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.5, delay: 0.3 + i * 0.12 }}
-                style={{ marginTop: i === 0 ? 0 : 24 }}
+                className={i === 0 ? "" : "mt-3 md:mt-6"}
               >
                 {item.link ? (
-                  <a href={item.link} target="_blank" rel="noopener noreferrer" className="rounded-2xl px-6 py-7 bg-gradient-to-r from-[#C084FC]/10 to-[#93C5FD]/10 border border-[#C084FC]/20 backdrop-blur-sm flex items-center gap-5 group hover:border-[#C084FC]/40 transition-all duration-300">
-                    <span className="text-[28px] md:text-[32px] font-black gradient-text leading-none whitespace-nowrap shrink-0 tabular-nums min-w-[120px] md:min-w-[140px]" style={{ marginLeft: 10 }}>
+                  <a href={item.link} target="_blank" rel="noopener noreferrer" className="rounded-2xl px-4 py-4 md:px-6 md:py-5 bg-gradient-to-r from-[#C084FC]/10 to-[#93C5FD]/10 border border-[#C084FC]/20 backdrop-blur-sm flex items-center gap-3 md:gap-5 group hover:border-[#C084FC]/40 transition-all duration-300">
+                    <span className="text-[20px] md:text-[32px] font-black gradient-text leading-none whitespace-nowrap shrink-0 tabular-nums min-w-[84px] md:min-w-[140px]" style={{ marginLeft: 10 }}>
                       {item.year}
                     </span>
                     <div className="flex-1">
@@ -83,8 +83,8 @@ export default function SectionStats() {
                     <svg className="w-5 h-5 text-gray-500 group-hover:text-[#C084FC] group-hover:translate-x-1 transition-all duration-300 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" /></svg>
                   </a>
                 ) : (
-                  <div className="rounded-2xl px-6 py-7 bg-white/5 border border-white/8 backdrop-blur-sm flex items-center gap-5">
-                    <span className="text-[28px] md:text-[32px] font-black gradient-text leading-none whitespace-nowrap shrink-0 tabular-nums min-w-[120px] md:min-w-[140px]" style={{ marginLeft: 10 }}>
+                  <div className="rounded-2xl px-4 py-4 md:px-6 md:py-5 bg-white/5 border border-white/8 backdrop-blur-sm flex items-center gap-3 md:gap-5">
+                    <span className="text-[20px] md:text-[32px] font-black gradient-text leading-none whitespace-nowrap shrink-0 tabular-nums min-w-[84px] md:min-w-[140px]" style={{ marginLeft: 10 }}>
                       {item.year}
                     </span>
                     <div>
