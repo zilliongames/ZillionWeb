@@ -1,14 +1,23 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
-export default function TermsPage() {
-  const [lang, setLang] = useState<"ko" | "en">("ko");
+// /terms/kr, /terms/en 외의 주소는 404
+export const dynamicParams = false;
+// 푸터 연도가 빌드 시점에 고정되지 않도록 하루마다 갱신
+export const revalidate = 86400;
+
+export function generateStaticParams() {
+  return [{ lang: "kr" }, { lang: "en" }];
+}
+
+export default async function TermsPage({
+  params,
+}: PageProps<"/terms/[lang]">) {
+  const { lang: segment } = await params;
+  const lang = segment === "en" ? "en" : "ko";
 
   return (
-    <div className="min-h-screen bg-white">
+    <div lang={lang} className="min-h-screen bg-white">
       {/* 헤더 */}
       <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/60 shadow-sm">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
@@ -45,8 +54,9 @@ export default function TermsPage() {
             </p>
           </div>
           <div className="flex items-center gap-1 bg-gray-100 rounded-xl p-1.5 self-start">
-            <button
-              onClick={() => setLang("ko")}
+            <Link
+              href="/terms/kr"
+              aria-current={lang === "ko" ? "page" : undefined}
               className={`px-6 py-3 rounded-lg text-base font-semibold transition-all ${
                 lang === "ko"
                   ? "bg-white text-gray-900 shadow-sm"
@@ -54,9 +64,10 @@ export default function TermsPage() {
               }`}
             >
               한국어
-            </button>
-            <button
-              onClick={() => setLang("en")}
+            </Link>
+            <Link
+              href="/terms/en"
+              aria-current={lang === "en" ? "page" : undefined}
               className={`px-6 py-3 rounded-lg text-base font-semibold transition-all ${
                 lang === "en"
                   ? "bg-white text-gray-900 shadow-sm"
@@ -64,7 +75,7 @@ export default function TermsPage() {
               }`}
             >
               English
-            </button>
+            </Link>
           </div>
         </div>
 
@@ -93,7 +104,7 @@ export default function TermsPage() {
             </div>
             <div className="flex items-center gap-6 text-sm text-gray-400">
               <Link
-                href="/privacy"
+                href={`/privacy/${segment}`}
                 className="hover:text-gray-700 transition-colors"
               >
                 {lang === "ko" ? "개인정보처리방침" : "Privacy Policy"}
@@ -130,7 +141,7 @@ function KoreanContent() {
       <h2>3. 개인정보 보호정책</h2>
       <p>
         개인정보 취급에 관한 사항은{" "}
-        <Link href="/privacy" className="text-[#C084FC]">
+        <Link href="/privacy/kr" className="text-[#C084FC]">
           개인정보처리방침
         </Link>
         을 참조하시기 바랍니다.
@@ -367,7 +378,7 @@ function EnglishContent() {
       <h2>3. Privacy Policy</h2>
       <p>
         Please refer to the{" "}
-        <Link href="/privacy" className="text-[#C084FC]">
+        <Link href="/privacy/en" className="text-[#C084FC]">
           Privacy Policy
         </Link>{" "}
         for information about how the Company handles user data.

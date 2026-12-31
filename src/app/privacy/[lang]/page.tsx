@@ -1,14 +1,23 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
-export default function PrivacyPage() {
-  const [lang, setLang] = useState<"ko" | "en">("ko");
+// /privacy/kr, /privacy/en 외의 주소는 404
+export const dynamicParams = false;
+// 푸터 연도가 빌드 시점에 고정되지 않도록 하루마다 갱신
+export const revalidate = 86400;
+
+export function generateStaticParams() {
+  return [{ lang: "kr" }, { lang: "en" }];
+}
+
+export default async function PrivacyPage({
+  params,
+}: PageProps<"/privacy/[lang]">) {
+  const { lang: segment } = await params;
+  const lang = segment === "en" ? "en" : "ko";
 
   return (
-    <div className="min-h-screen bg-white">
+    <div lang={lang} className="min-h-screen bg-white">
       {/* 헤더 */}
       <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/60 shadow-sm">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
@@ -45,8 +54,9 @@ export default function PrivacyPage() {
             </p>
           </div>
           <div className="flex items-center gap-1 bg-gray-100 rounded-xl p-1.5 self-start">
-            <button
-              onClick={() => setLang("ko")}
+            <Link
+              href="/privacy/kr"
+              aria-current={lang === "ko" ? "page" : undefined}
               className={`px-6 py-3 rounded-lg text-base font-semibold transition-all ${
                 lang === "ko"
                   ? "bg-white text-gray-900 shadow-sm"
@@ -54,9 +64,10 @@ export default function PrivacyPage() {
               }`}
             >
               한국어
-            </button>
-            <button
-              onClick={() => setLang("en")}
+            </Link>
+            <Link
+              href="/privacy/en"
+              aria-current={lang === "en" ? "page" : undefined}
               className={`px-6 py-3 rounded-lg text-base font-semibold transition-all ${
                 lang === "en"
                   ? "bg-white text-gray-900 shadow-sm"
@@ -64,7 +75,7 @@ export default function PrivacyPage() {
               }`}
             >
               English
-            </button>
+            </Link>
           </div>
         </div>
 
@@ -96,7 +107,7 @@ export default function PrivacyPage() {
                 {lang === "ko" ? "개인정보처리방침" : "Privacy Policy"}
               </span>
               <Link
-                href="/terms"
+                href={`/terms/${segment}`}
                 className="hover:text-gray-700 transition-colors"
               >
                 {lang === "ko" ? "이용약관" : "Terms of Service"}

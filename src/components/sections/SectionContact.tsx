@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import Image from "next/image";
@@ -77,8 +78,8 @@ export default function SectionContact() {
             <span className="text-[14px] text-gray-600">&copy; {new Date().getFullYear()} Zillion Games</span>
           </div>
           <div className="flex items-center gap-8 text-[14px] text-gray-600">
-            <a href="/privacy" className="hover:text-gray-400 transition-colors">개인정보처리방침</a>
-            <a href="/terms" className="hover:text-gray-400 transition-colors">이용약관</a>
+            <Link href="/privacy/kr" className="hover:text-gray-400 transition-colors">개인정보처리방침</Link>
+            <Link href="/terms/kr" className="hover:text-gray-400 transition-colors">이용약관</Link>
           </div>
         </div>
       </div>
